@@ -1,4 +1,4 @@
-# 동현잠 v0.02
+# 동현잠 v0.03
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24501338.svg)](https://doi.org/10.5281/zenodo.24501338)
 
@@ -7,7 +7,7 @@
 
 바로 하기: https://raspberry-kim.github.io/donghyun-lab23/
 
-모든 판을 묶는 DOI는 [`10.5281/zenodo.24501338`](https://doi.org/10.5281/zenodo.24501338)이다. 이번 판은 [v0.02 릴리스](https://github.com/Raspberry-Kim/donghyun-lab23/releases/tag/v0.02)이다. 판마다의 Zenodo 보관본은 위 DOI 쪽의 판 목록에서 고른다.
+모든 판을 묶는 DOI는 [`10.5281/zenodo.24501338`](https://doi.org/10.5281/zenodo.24501338)이다. 이번 판은 [v0.03 릴리스](https://github.com/Raspberry-Kim/donghyun-lab23/releases/tag/v0.03)이다. 판마다의 Zenodo 보관본은 위 DOI 쪽의 판 목록에서 고른다.
 
 ## 규칙
 
@@ -44,7 +44,7 @@
 - 손가락: 화면 아래 왼쪽의 십자 버튼에 손가락을 대고 미끄러뜨리면 방향이 따라 바뀐다. 오른쪽에 **A**(어뢰) · **B**(폭탄) · **폭탄**(바꾸기) · **메뉴** 버튼이 있다.
 - 게임패드(닌텐도 배치): A·R 어뢰 · B·L 폭탄 · X·Y·ZL·ZR 폭탄 바꾸기 · 십자·왼 스틱 항해 · + 메뉴. A와 B가 거꾸로 들어오면 −(Select)로 바꾼다.
 - 출전한 뒤 판 아래 **전체 화면** 버튼(또는 F)을 누르면 게임 화면이 비율을 지키며 화면을 꽉 채운다. 휴대폰은 가로로 돌리면 화면이 가장 크다.
-- 게임 화면은 가로로 긴 400×225칸(16:9)이고 1초에 60걸음으로 움직인다.
+- 게임 화면은 가로로 긴 400×225칸(16:9)이고 1초에 60틱으로 움직인다.
 
 ## 동현잠 출전 규약
 

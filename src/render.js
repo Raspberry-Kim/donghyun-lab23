@@ -13,7 +13,7 @@
   }
   const R = Render.prototype;
 
-  /* 스테이지가 바뀌면 앞 장의 땅 그림은 버리고, 새 땅은 화면에 가까운 조각부터 한 걸음에 하나씩 그린다 */
+  /* 스테이지가 바뀌면 앞 장의 땅 그림은 버리고, 새 땅은 화면에 가까운 조각부터 한 틱에 하나씩 그린다 */
   R.prepare = function (L) {
     Object.keys(this.chunks).forEach(k => { this.chunks[k].width = this.chunks[k].height = 0; }); this.chunks = {};
     if (this.far) { this.far.width = this.far.height = 0; }
@@ -198,8 +198,8 @@
   };
   function clampRot(v) { return v < -0.5 ? -0.5 : v > 0.5 ? 0.5 : v; }
 
-  /* 보스의 다리·혀·집게발: 그림을 미리 그려 두지 않고, 걸음마다 가운데 선을 받아 빠른 선으로 다시 긋는다.
-     두 걸음마다 손떨림을 새로 뽑아 선이 살아 움직인다. 종이 색으로 속을 메우고 윤곽을 두 번 긋는다 */
+  /* 보스의 다리·혀·집게발: 그림을 미리 그려 두지 않고, 틱마다 가운데 선을 받아 빠른 선으로 다시 긋는다.
+     두 틱마다 손떨림을 새로 뽑아 선이 살아 움직인다. 종이 색으로 속을 메우고 윤곽을 두 번 긋는다 */
   R.limb = function (g, b, l, li) {
     const ty = l.ty; if (l.st === 0 && (l.edge || l.ext < 0.04)) return;
     const c = this.c, D = DS.LIMB[ty], a = g.anchor(b, l), t = g.t, s = l.s || 1;

@@ -1,5 +1,5 @@
 /* 게임 규칙 — 잠수함의 움직임, 어뢰·기뢰·대함미사일, 바닷속과 물 위의 적, 보스와 그 팔다리.
-   한 걸음은 1/60초다. 속도는 '한 걸음에 몇 칸'으로 적는다. */
+   한 틱은 1/60초다. 속도는 '한 틱에 몇 칸'으로 적는다. */
 (function () {
   'use strict';
   const DS = window.DS, W = DS.W, VH = DS.VH, SEA = DS.SEA, PI = Math.PI;
@@ -50,7 +50,7 @@
     kraken: { name: '크라켄', spr: 'b_kraken', kind: 'float', hp: 460, hw: 44, hh: 44, by: -4, sc: 12000, ls: 1.6,
       limbs: [['arm', -26, 20], ['arm', 26, 20], ['arm', -10, 28], ['arm', 10, 28]], acts: [['rest', 30], ['L', 2], ['edge', 2], ['fan', 9], ['S'], ['move'], ['L', 3], ['ring', 12], ['edge', 3], ['cloud'], ['L', 4], ['wall'], ['move']] }
   };
-  /* 팔다리: 닿는 거리·굵기(뿌리, 끝)·예고·뻗기·머물기·거두기 걸음 수·데미지·끝의 크기 */
+  /* 팔다리: 닿는 거리·굵기(뿌리, 끝)·예고·뻗기·머물기·거두기 틱 수·데미지·끝의 크기 */
   const LIMB = DS.LIMB = {
     arm: { reach: 170, w0: 5.2, w1: 1.5, tele: 38, out: 9, hold: 16, back: 18, dmg: 22, tip: 3, name: '다리' },
     tongue: { reach: 200, w0: 2.2, w1: 1.8, tele: 26, out: 6, hold: 10, back: 12, dmg: 18, tip: 4.5, name: '혀' },
@@ -213,7 +213,7 @@
     }
   };
 
-  /* ───────── 한 걸음 ───────── */
+  /* ───────── 한 틱 ───────── */
   G.update = function (inp) {
     this.modeT++;
     if (this.mode === 'brief') { this.t++; if (this.modeT > 20 && (inp.ok || inp.aEdge || inp.tap)) { this.mode = 'play'; this.modeT = 0; this.pl.cool = 16; this.sfx('ok'); } return; }
