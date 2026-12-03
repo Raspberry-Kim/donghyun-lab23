@@ -1,4 +1,4 @@
-// 손 조작 확인: 키를 누르고 정해진 걸음만큼 돌린다. 물리 수치·어뢰·기뢰·대함미사일·메뉴·게임 오버·클리어를 차례로 본다.
+// 손 조작 확인: 키를 누르고 정해진 틱만큼 돌린다. 물리 수치·어뢰·기뢰·대함미사일·메뉴·게임 오버·클리어를 차례로 본다.
 const { chromium } = require('/home/user/node_modules/playwright');
 const path = require('path'), fs = require('fs');
 (async () => {
@@ -33,7 +33,7 @@ const path = require('path'), fs = require('fs');
   await adv(30); g = await G(); ok(g.shots.filter(s => s.kind === 'torp').length <= 2, '화면의 어뢰는 둘까지: ' + kinds(g)); await pg.keyboard.up('KeyX'); await adv(200);
   // 기뢰
   await hold('KeyZ', 2); g = await G(); ok(g.bombs === 3 && kinds(g).includes('mine'), 'Z 기뢰: 남은 폭탄 ' + g.bombs); await adv(30); await shot('mine');
-  await adv(130); g = await G(); ok(!kinds(g).includes('mine'), '기뢰는 100걸음 뒤 터진다');
+  await adv(130); g = await G(); ok(!kinds(g).includes('mine'), '기뢰는 100틱 뒤 터진다');
   // 대함미사일
   await hold('KeyC', 2); g = await G(); ok(g.bomb === 'ssm', 'C로 폭탄 바꾸기: ' + g.bomb);
   await hold('KeyZ', 2); g = await G(); ok(g.bombs === 2 && kinds(g).includes('ssm'), 'Z 대함미사일: 남은 폭탄 ' + g.bombs); await adv(12); await shot('ssm'); await adv(200);

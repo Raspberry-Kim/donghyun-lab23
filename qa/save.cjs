@@ -13,7 +13,7 @@ let fails = 0; const ok = (c, m, x) => { if (!c) fails++; console.log((c ? 'ok  
   const adv = ms => pg.evaluate(ms => window.advanceTime(ms), ms);
   await open('');
 
-  /* ① 엔진 왕복: 일곱 스테이지 × 무적 켬·끔, 여러 시점에서 저장하고 원본과 복원본을 600걸음 나란히 돌린다 */
+  /* ① 엔진 왕복: 일곱 스테이지 × 무적 켬·끔, 여러 시점에서 저장하고 원본과 복원본을 600틱 나란히 돌린다 */
   const r = await pg.evaluate(() => {
     const DS = window.DS, auto = DS.autoPilot, N = DS.STAGES.length;
     const one = q => { if (q.mode === 'next') { if (q.stage < N - 1) q.startStage(q.stage + 1); else return false; } else if (q.mode === 'over') q.cont(); q.update(auto(q)); return true; };
